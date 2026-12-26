@@ -118,7 +118,7 @@ export default function LazuardiPage() {
 
                         {/* CTA */}
                         <div className="flex items-center gap-3">
-                            <Link href="/team" className="rounded-md bg-white/10 px-4 py-2 hover:bg-white/15">Kembali ke Tim</Link>
+                            <Link href="/#team" className="rounded-md bg-white/10 px-4 py-2 hover:bg-white/15">Kembali ke Tim</Link>
                             <a
                 href="mailto:lazuardidimas@upi.edu"
                 className="rounded-md bg-brand-red px-4 py-2 hover:bg-brand-red/90"

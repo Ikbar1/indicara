@@ -24,7 +24,7 @@
           linear-gradient(180deg, #0B0B0C 0%, #1F1F22 100%);
 }
 
-html, body { height: 100%; }
+html, body { min-height: 100%; }
 body { background: var(--grad); color: white; }
 
 /* ==== UTILITIES/COMPONENTS ==== */
@@ -39,4 +39,72 @@ body { background: var(--grad); color: white; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.wrap { width: min(1200px, 90%); margin-inline: auto; }
+.mast { background: rgb(0 0 0 / 60%); border-bottom: 1px solid #ffffff1a; backdrop-filter: blur(12px); }
+.logo span { color: var(--color-brand-red); }
+.mast nav, footer .wrap, .links, .logo, .members, .arrows, .show figcaption {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.mast nav, footer .wrap, .show figcaption { justify-content: space-between; }
+.mast nav { min-height: 88px; }
+.logo { font-size: 32px; font-weight: 850; letter-spacing: -.06em; gap: 10px; }
+.logo i { width: 29px; height: 30px; transform: skew(-20deg); background: linear-gradient(90deg,#d71943 40%,transparent 40% 60%,#d71943 60%); }
+.links, .members { font-weight: 600; }
+.links a:hover, .members a:hover, .sample:hover { color: var(--color-brand-redSoft); }
+.action { display: inline-block; background: var(--color-brand-red); color: white; padding: 14px 22px; border-radius: 8px; font-weight: 650; }
+.action:hover { background: var(--color-brand-redSoft); }
+:focus-visible { outline: 3px solid var(--color-brand-redSoft); outline-offset: 4px; }
+.intro, .split { display: grid; grid-template-columns: 42% 53%; justify-content: space-between; align-items: center; }
+.intro { padding-block: clamp(48px,7vw,108px); }
+.studio h1, .studio h2 { font-size: clamp(42px,5vw,72px); line-height: 1.04; letter-spacing: -.055em; font-weight: 760; }
+.studio p { color: #d1d5db; font-size: 18px; line-height: 1.65; max-width: 56ch; }
+.pitch p { margin: 26px 0 32px; }
+.sample, .members a, footer a { text-decoration: underline; text-underline-offset: 5px; }
+.sample { margin-left: 24px; font-weight: 600; }
+.show { position: relative; min-width: 0; }
+.screen { background: #e3eafa; padding: 8% 6%; border-radius: 44% 44% 12px 12px / 12% 12% 12px 12px; }
+.screen img { width: 100%; aspect-ratio: 3/2; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 12px 26px #10274f29; }
+.screen .volley { object-fit: contain; box-shadow: none; }
+.show figcaption { margin: 20px 0 10px; gap: 8px; }
+.show strong, .show span { display: block; }
+.show strong { font-size: 21px; letter-spacing: -.035em; }
+.show span, .show p { font-size: 15px; color: #d1d5db; }
+.show p { min-height: 5em; }
+.arrows { gap: 8px; }
+.arrows button { width: 44px; height: 44px; border: 1px solid #ffffff55; border-radius: 50%; font-size: 23px; cursor: pointer; }
+.arrows button:hover { color: white; background: var(--color-brand-red); }
+.split { align-items: start; padding-block: clamp(56px,7vw,100px); }
+.studio h2 { font-size: clamp(36px,4vw,56px); }
+.services { background: #ffffff05; border-block: 1px solid #ffffff1a; }
+.studio h3 { font-size: 23px; letter-spacing: -.035em; font-weight: 700; margin-bottom: 6px; }
+.split article + article, .process li + li { margin-top: 30px; }
+.process ol { padding-left: 1.6rem; list-style: decimal; }
+.process li { padding-left: 10px; }
+.process li::marker { color: var(--color-brand-redSoft); font-weight: bold; }
+.people { border-top: 1px solid #ffffff1a; }
+.people p + p, .members, .inbox .action { margin-top: 22px; }
+.members { flex-wrap: wrap; gap: 16px 24px; }
+.inbox { background: var(--color-brand-black); color: white; }
+.inbox p, footer { color: #d1d5db; }
+.inbox .action { margin-bottom: 12px; }
+footer .wrap { border-top: 1px solid #ffffff1a; padding-block: 28px; font-size: 14px; }
+@media(max-width:850px) {
+  .intro, .split { grid-template-columns: 1fr; gap: 36px; }
+  .mast nav { flex-wrap: wrap; gap: 12px; padding-block: 16px; }
+  .links { order: 3; width: 100%; gap: 24px; }
+  .logo { font-size: 26px; }
+  .mast .action { padding: 10px 12px; font-size: 14px; }
+  .sample { display: inline-block; margin: 12px 0 0 14px; }
+  .studio p { font-size: 16px; }
+  .show p { font-size: 15px; }
+  .show strong { font-size: 18px; }
+  .pitch .action { padding-inline: 14px; }
+  .pitch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .pitch p { margin: 12px 0; }
+  .intro { padding-bottom: 36px; }
+}
+@media(max-width:370px) { .sample { margin-left: 0; } }
 
