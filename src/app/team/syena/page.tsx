@@ -1,151 +1,66 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Container from "@/components/container";
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import styles from "./garden.module.css";
+import ScrollReveal from "./ScrollReveal";
+import Storybook from "./Storybook";
+
+export const metadata: Metadata = {
+  title: "Syena | Pendidikan Bahasa Inggris & Storytelling | Indicara",
+  description: "Kenali pengalaman Syena merancang permainan kosakata, mengajar bahasa Inggris, dan menyusun materi literasi untuk anak hingga remaja.",
+};
+
+const experience = [
+  ["Maret 2026 – sekarang", "Tutor bahasa Indonesia dan bahasa Inggris", "Vincular", "Di kelas online, saya membantu pelajar dari berbagai negara, terutama penutur bahasa Jepang, mulai belajar bahasa Indonesia dan bahasa Inggris."],
+  ["2026", "Guru prasekolah dan TK", "Kinderfield", "Di empat kelas prasekolah yang saya ajar, anak-anak belajar mengenal huruf dan angka sambil bermain, menggambar, dan membuat prakarya. Setiap minggu saya mencatat perkembangan mereka untuk dibagikan kepada orang tua."],
+  ["2026", "Tim perencanaan kegiatan belajar", "Banda Neira Youth Summit", "Saat ikut merancang kegiatan, saya mengusulkan dua permainan. Lewat Hunter x Princess, anak-anak bisa berlatih kosakata. Untuk latihan berkenalan dalam bahasa Inggris, saya mengusulkan roda putar."],
+  ["2024", "Magang mengajar bahasa Inggris", "SMAN 4 Malang", "Selama dua bulan saya mengajar bahasa Inggris di kelas X. Saya juga menyiapkan materi dan menyusun soal untuk melihat sejauh mana siswa memahami pelajaran."],
+  ["6 bulan", "Pengajar anak usia dini", "MSIB Kampus Merdeka", "Saya mengajak anak-anak belajar bahasa Inggris lewat dongeng, permainan, dan seni. Dari cerita yang kami baca, kami juga belajar tentang sikap baik sehari-hari."],
+  ["2023", "Relawan pengajar", "KKN di SMP negeri", "Selama dua bulan saya mengajar bahasa Inggris di SMP. Saya memilih contoh dari keseharian siswa supaya mereka lebih mudah menghubungkan kata baru dengan hal yang sudah mereka kenal."],
+];
 
 export default function SyenaPage() {
   return (
-    <section className="py-14">
-      <Container>
-        <div className="grid gap-8 md:grid-cols-3">
-          {/* LEFT: Foto + kontak */}
-          <aside className="col-span-1">
-            <div className="card p-6 text-center">
-              <div className="mx-auto mb-4 h-32 w-32 overflow-hidden rounded-full bg-white/5">
-                {/* ganti src jika sudah ada avatar */}
-                <img
-                  src="/avatars/syena.jpg"
-                  alt="Syena"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              <h2 className="mb-1 text-2xl font-semibold">Syena</h2>
-              <p className="text-sm text-gray-300">
-                Sastra Inggris & Copywriting
-              </p>
-
-              <div className="mt-4 flex flex-col gap-2 text-sm">
-                <a
-                  href={`${base}/cv/syenabani_cv.pdf`}
-                  download
-                  className="rounded-md bg-brand-red px-3 py-2 text-center font-medium hover:bg-brand-red/90"
-                >
-                  Download CV (PDF)
-                </a>
-
-                <a
-                  href="mailto:msyenabani@gmail.com"
-                  className="text-gray-200 hover:text-brand-red"
-                >
-                  msyenabani@gmail.com
-                </a>
-                <p className="text-xs text-gray-400 mt-3">Bogor</p>
-              </div>
-            </div>
-          </aside>
-
-          {/* RIGHT: Konten utama */}
-          <div className="col-span-2 space-y-6">
-            {/* Summary */}
-            <div className="card p-6">
-              <h3 className="text-xl font-semibold">Ringkasan</h3>
-              <p className="mt-3 text-gray-300">
-                Seorang mahasiswa yang gigih, berpikiran positif, mampu bekerja
-                di bawah tekanan, dan memiliki kemampuan menulis kreatif serta
-                public speaking.
-              </p>
-            </div>
-
-            {/* Experience */}
-            <div className="card p-6">
-              <h3 className="text-xl font-semibold">Pengalaman</h3>
-              <ul className="mt-4 space-y-3 text-sm text-gray-300">
-                <li>
-                  <strong>
-                    MSIB — PT Permodalan Nasional Madani (Feb–Jul 2024)
-                  </strong>
-                  <br />
-                  Teacher: membuat materi pembelajaran anak, lesson plans
-                  interaktif.
-                </li>
-                <li>
-                  <strong>
-                    Pre-service Teacher — SMA Negeri 4, Malang (Jul–Sep 2024)
-                  </strong>
-                  <br />
-                  Mengembangkan modul dan mengajar kelas Grade 10–11; memberikan
-                  les privat.
-                </li>
-                <li>
-                  <strong>KKN — Bojonegoro (Jul–Aug 2023)</strong>
-                  <br />
-                  Mengajar bahasa Inggris dasar & kampanye literasi digital.
-                </li>
-                <li>
-                  <strong>Islamic Teacher — IKRIMA AL-IKHLAS (Apr 2022)</strong>
-                  <br />
-                  Mengajar nilai-nilai Islam, menulis & menyutradarai drama
-                  religi.
-                </li>
-              </ul>
-            </div>
-
-            {/* Education & Achievements */}
-            <div className="card p-6 grid gap-4 md:grid-cols-2">
-              <div>
-                <h3 className="text-xl font-semibold">Pendidikan</h3>
-                <p className="mt-3 text-sm text-gray-300">
-                  Universitas Brawijaya — English Language Education (2021 –
-                  sekarang).
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-semibold">Prestasi</h3>
-                <ul className="mt-3 space-y-2 text-sm text-gray-300">
-                  <li>2nd Place — Poetry creation (nasional).</li>
-                  <li>2nd Place — Podcast (WOW FIB UB).</li>
-                  <li>3rd Place — Ruangguru Indonesia National Quiz.</li>
-                  <li>
-                    Juara & partisipasi lomba lain-lain (dance, LKBB, dsb.).
-                  </li>
-                  <li>Detail lengkap ada di CV.</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Skills */}
-            <div className="card p-6">
-              <h3 className="text-xl font-semibold">Keahlian</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <span className="badge">Public Speaking</span>
-                <span className="badge">Creative Writing</span>
-                <span className="badge">Creative Thinking</span>
-                <span className="badge">Japanese (Intermediate)</span>
-                <span className="badge">Mandarin (Intermediate)</span>
-                <span className="badge">English (Advanced)</span>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <div className="flex items-center gap-3">
-              <Link
-                href="/"
-                className="rounded-md bg-white/10 px-4 py-2 hover:bg-white/15"
-              >
-                Kembali ke Beranda
-              </Link>
-
-              <a
-                href="mailto:msyenabani@gmail.com"
-                className="rounded-md bg-brand-red px-4 py-2 hover:bg-brand-red/90"
-              >
-                Hubungi Syena
-              </a>
-            </div>
-          </div>
+    <div className={styles.garden}>
+      <ScrollReveal />
+      <Storybook />
+      <nav aria-label="Portofolio Syena">
+        <Link href="/#team">← Tim Indicara</Link>
+        <div><a href="#keahlian">Keahlian</a><a href="#pengalaman">Pengalaman</a></div>
+      </nav>
+      <section className={styles.cover}>
+        <div className={styles.magic} aria-hidden="true">
+          <i /><i /><i /><i /><i />
         </div>
-      </Container>
-    </section>
+        <div className={styles.words}>
+          <h1 id="syena-title" tabIndex={-1}>Syena</h1>
+          <p className={styles.role}>Pengajar bahasa Inggris</p>
+          <p>Halo, saya Syena! Di kelas saya, anak-anak mencoba kata baru sambil bermain, mendengarkan dongeng, atau mengobrol tentang hari mereka.</p>
+          <a className={styles.button} href="#pengalaman">Lihat pengalaman saya <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section id="keahlian" className={styles.skills}>
+        <h2>Keahlian</h2>
+        <div>
+          <article><h3>Mendongeng dan presentasi</h3><p>Di kelas, saya mendongeng untuk anak-anak. Saat mengikuti pelatihan guru, saya juga berlatih menyampaikan ide lewat presentasi langsung dan video.</p></article>
+          <article><h3>Membuat bahan belajar</h3><p>Kadang saya membuat buku latihan membaca, kadang saya mengubah latihan kosakata jadi permainan. Saya pilih sesuai usia anak dan apa yang sedang mereka pelajari.</p></article>
+          <article><h3>Bahasa yang saya pelajari</h3><p>Bahasa Inggris saya sudah di tingkat lanjut. Untuk bahasa Mandarin dan Jepang, saya masih belajar dari dasar.</p></article>
+        </div>
+      </section>
+      <section id="pengalaman" className={styles.history}>
+        <h2>Pengalaman</h2>
+        <ol>
+          {experience.map(([year, role, place, detail]) => (
+            <li key={place}>
+              <span>{year}</span>
+              <div><h3>{role}</h3><strong>{place}</strong><p>{detail}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <div className={styles.end} id="penutup">
+        <p>Sarjana Pendidikan Bahasa Inggris, Universitas Brawijaya (2021–2025)</p>
+        <Link className={styles.button} href="/#contact">Yuk, ngobrol dengan tim Indicara</Link>
+      </div>
+    </div>
   );
 }

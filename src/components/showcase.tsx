@@ -40,7 +40,7 @@ export default function Showcase() {
   const [index, select] = useState(0);
   const project = work[index];
   return (
-    <figure className="show" aria-label="Galeri karya anggota tim">
+    <figure id="gallery" className="show" aria-label="Galeri karya anggota tim">
       <div className="screen">
         <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/work/${project.image}`}
           alt={`Tampilan ${project.type} ${project.name}`} width={1440} height={960}
