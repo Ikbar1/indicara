@@ -3,23 +3,6 @@ import { useLanguage } from "./language";
 import { Icon } from "./icons";
 
 const people = {
-  ikbar: {
-    name: "Ikbar",
-    id: [
-      "Software, video AI & transkripsi",
-      "Saya membantu menerjemahkan cara kerja tim menjadi website dan aplikasi. Untuk kebutuhan konten, saya juga membuat dan menyunting video dengan AI serta mengubah rekaman menjadi transkrip.",
-      "Website dan aplikasi sesuai alur kerja usaha",
-      "Pembuatan video dan penyuntingan berbantuan AI",
-      "Transkripsi wawancara dan materi belajar",
-    ],
-    en: [
-      "Software, AI video & transcription",
-      "I turn team workflows into websites and apps. I also create and edit videos with AI and turn recordings into transcripts.",
-      "Custom websites and apps for business workflows",
-      "AI video creation and editing",
-      "Interview and learning material transcription",
-    ],
-  },
   akhnaf: {
     name: "Akhnaf",
     id: [
@@ -95,11 +78,6 @@ export default function Profile({ person }: { person: keyof typeof people }) {
           <a href={home + "#contact"} className="pill primary">
             {t("Hubungi tim", "Contact the team")} <Icon name="mail" />
           </a>
-          {person === "ikbar" && (
-            <a href="https://ikbar1.github.io/" className="pill outline-btn">
-              {t("Portofolio Ikbar", "Ikbar’s portfolio")} <Icon name="up" />
-            </a>
-          )}
         </div>
       </article>
     </div>

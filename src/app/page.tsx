@@ -157,7 +157,14 @@ export default function HomePage() {
           </p>
           <div className="members">
             {["Ikbar", "Lazuardi", "Syena", "Akhnaf", "Edwar", "Adiyat"].map((name) => (
-              <a key={name} href={root + "/team/" + name.toLowerCase() + extension}>
+              <a
+                key={name}
+                href={
+                  name === "Ikbar"
+                    ? "https://ikbar1.github.io/"
+                    : root + "/team/" + name.toLowerCase() + extension
+                }
+              >
                 {name}
                 <Icon name="up" size={16} />
               </a>
