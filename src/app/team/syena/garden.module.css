@@ -124,8 +124,9 @@ body:has(.garden) > :is(header,footer) { display: none; }
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
+.words h1:focus { outline:none; }
 @media (prefers-reduced-motion: no-preference) {
-  .words h1:focus { outline: none; }
+
   .magic i { animation: shimmer 3s ease-in-out infinite; }
   .button { transition: transform .25s, background-color .25s; }
   .button:hover { transform: translateY(-3px); }
@@ -159,3 +160,7 @@ body:has(.garden) > :is(header,footer) { display: none; }
   .history li { grid-template-columns: 1fr; gap: 6px; }
   .end { font-size: 21px; }
 }
+
+.garden nav { flex-wrap:wrap; }
+.garden nav button { color:inherit; }
+@media(max-width:440px) { .garden nav div {order:3; width:100%; justify-content:center; gap:32px;} }

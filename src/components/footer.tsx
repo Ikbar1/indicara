@@ -1,3 +1,12 @@
+"use client";
+import { useLanguage } from "./language";
 export default function Footer() {
-  return <footer><div className="wrap">© {new Date().getFullYear()} Indicara <a href="#top">Kembali ke atas ↑</a></div></footer>;
+  const { t } = useLanguage();
+  return (
+    <footer>
+      <div className="wrap">
+        © {new Date().getFullYear()} Indicara <a href="#top">{t("Kembali ke atas", "Back to top")} ↑</a>
+      </div>
+    </footer>
+  );
 }

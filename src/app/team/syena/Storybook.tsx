@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/language";
 import styles from "./storybook.module.css";
 
 export default function Storybook() {
+  const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const book = useRef<HTMLButtonElement>(null);
   const [opening, setOpening] = useState(false);
@@ -29,7 +31,7 @@ export default function Storybook() {
     const title = document.getElementById("syena-title")!;
     const bounds = book.current!.getBoundingClientRect();
     const x = bounds.left + bounds.width / 2;
-    const y = bounds.top + bounds.height * .52;
+    const y = bounds.top + bounds.height * 0.52;
     const range = document.createRange();
     const heading = getComputedStyle(title);
     panel.querySelectorAll<HTMLElement>("b").forEach((letter, i) => {
@@ -49,21 +51,42 @@ export default function Storybook() {
   }
 
   return (
-    <dialog ref={dialog} aria-label="Buku cerita Syena" className={styles.stage}
-      data-opening={opening} onCancel={event => { event.preventDefault(); finish(); }}>
-      <div className={styles.scene} onAnimationEnd={event => {
-        if (event.target === event.currentTarget) finish();
-      }}>
-        <button ref={book} className={styles.book} onClick={openBook} aria-label="Buka buku Syena">
+    <dialog
+      ref={dialog}
+      aria-label={t("Buku cerita Syena", "Syena’s storybook")}
+      className={styles.stage}
+      data-opening={opening}
+      onCancel={(event) => {
+        event.preventDefault();
+        finish();
+      }}
+    >
+      <div
+        className={styles.scene}
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) finish();
+        }}
+      >
+        <button
+          ref={book}
+          className={styles.book}
+          onClick={openBook}
+          aria-label={t("Buka buku Syena", "Open Syena’s book")}
+        >
           <span className={styles.pages} aria-hidden="true" />
           <span className={styles.lid} aria-hidden="true">
-            <span className={styles.front} /><span className={styles.inside} />
+            <span className={styles.front} />
+            <span className={styles.inside} />
           </span>
-          <span className={styles.hint} lang="en">click to see magic</span>
+          <span className={styles.hint} lang="en">
+            click to see magic
+          </span>
         </button>
       </div>
       <div className={styles.flight} aria-hidden="true">
-        {Array.from("Syena", char => <b key={char}>{char}</b>)}
+        {Array.from("Syena", (char) => (
+          <b key={char}>{char}</b>
+        ))}
       </div>
     </dialog>
   );
